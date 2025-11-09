@@ -1,0 +1,17 @@
+[project]
+name = "mage-ai-dbt-duckdb"
+version = "0.1.0"
+description = "Mage AI orchestration with dbt and DuckDB"
+requires-python = ">=3.9"
+dependencies = [
+    "dbt-duckdb>=1.7.0",
+    "duckdb>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
+

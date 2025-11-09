@@ -1,0 +1,9 @@
+default:
+  outputs:
+    dev:
+      type: duckdb
+      path: /home/src/data/warehouse.duckdb
+      schema: main
+      threads: 4
+  target: dev
+

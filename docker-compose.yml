@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  mage:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mage-ai
+    ports:
+      - "6789:6789"
+    volumes:
+      - ./mage_data:/home/src/mage_data
+      - ./dbt:/home/src/dbt
+      - ./data:/home/src/data
+    environment:
+      - MAGE_DATA_DIR=/home/src/mage_data
+      - POSTGRES_DB=mage
+      - POSTGRES_USER=mage
+      - POSTGRES_PASSWORD=mage
+    networks:
+      - mage-network
+    restart: unless-stopped
+
+networks:
+  mage-network:
+    driver: bridge
+
+volumes:
+  mage_data:
+  data:
+
